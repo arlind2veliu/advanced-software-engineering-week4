@@ -6,6 +6,10 @@ public class RetryNotifier implements Notifier {
     @Override
     public void send(String to, String msg) {
         // TODO 2. Riprovo vetëm një herë pas TemporaryFailure.
-        next.send(to, msg);
+        try{
+            next.send(to, msg);
+        }catch(TemporaryFailure t){
+            next.send(to,msg);
+        }
     }
 }
